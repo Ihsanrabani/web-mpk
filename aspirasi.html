@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPK SMP Baiturrahman | Ruang Aspirasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="relative"> 
+    <nav class="flex justify-center">
+        <img src="assets/LG_MPK_TEXT.png" alt="" class="w-48">
+    </nav>
+
+    <div class="text-center mt-7">
+        <a href="index.html" class="bg-[#3e637a] text-white py-1 px-4 rounded-md">Kembali ke Beranda</a>
+    </div>
+
+    <div class="xl:flex xl:py-36">
+        <section class="py-20 text-center px-5 xl:w-2/4 xl:px-56 xl:flex xl:flex-col justify-center">
+            <h2 class="montserrat-bold text-2xl xl:text-4xl"><span class="text-[#3e637a]">Ruang</span> <span class="text-[#faaf3a]">Aspirasi</span></h2>
+            <h3 class="text-sm text-[#888] mt-1">Ruang Aspirasi adalah fitur yang disediakan untuk menampung <span class="montserrat-bold">saran, kritik, dan pendapat</span> dari warga SMP Baiturrahman agar dapat disampaikan kepada Muna-Qi sebagai <span class="montserrat-bold">bahan evaluasi dan perbaikan</span></h3>
+        </section>
+    
+        <!-- 5d10b0a0-ec00-4533-95a4-bac03984368a -->
+        <section class="px-7 xl:w-2/4 mb-20">
+            <form action="https://api.web3forms.com/submit" method="POST" class="flex flex-col">
+                <input type="hidden" name="access_key" value="c599e136-926b-4ed9-8a18-5b1dfd0ac725">
+                <input type="hidden" name="redirect" value="https://mpksmpbaiturrahman.my.id/thx.html">
+    
+                <div>
+                    <label for="" class="montserrat-medium">Nama Anda:</label>
+                    <input type="text" name="nama" required class="border border-[#3e637a] w-full border-2 rounded-md py-1 pl-1.5 montserrat-medium" placeholder="Nama Anda">
+                </div>
+    
+                <div class="mt-5 flex flex-col">
+                    <label for="" class="montserrat-medium">Kelas Anda:</label>
+                    <select name="kelas" id="" class="border border-[#3e637a] w-full border-2 rounded-md py-1 pl-1.5" required>
+                        <option value="7A">7A</option>
+                        <option value="7B">7B</option>
+                        <option value="7C">7C</option>
+                        <option value="8A">8A</option>
+                        <option value="8B">8B</option>
+                        <option value="8C">8C</option>
+                        <option value="9A">9A</option>
+                        <option value="9B">9B</option>
+                        <option value="9C">9C</option>
+                    </select>
+                </div>
+    
+                <div class="mt-5 flex flex-col">
+                    <label for="" class="montserrat-medium">Divisi yang dituju:</label>
+                    <select name="divisi" class="border border-[#3e637a] w-full border-2 rounded-md py-1 pl-1.5" id="" required>
+                        <option value="mpk">MPK</option>
+                        <option value="Ketua Munaqi">Ketua Munaqi</option>
+                        <option value="Sekretaris Jendral Munaqi">Sekretaris Jendral Munaqi</option>
+                        <option value="Bendahara Munaqi">Bendahara Munaqi</option>
+                        <option value="Rohani Islam">Rohani Islam</option>
+                        <option value="kedisiplinan">Kedisiplinan</option>
+                        <option value="Bahasa Literasi">Bahasa & Literasi</option>
+                        <option value="Mikat Danus">Minat Bakat & Dana Usaha (Mikat & Danus)</option>
+                        <option value="Media Humas">Media & Humas</option>
+                    </select>
+                </div>
+    
+                <div class="mt-5 flex flex-col">
+                    <label for="" class="montserrat-medium">Kritik / Saran:</label>
+                    <textarea name="pesan" required class="border border-[#3e637a] w-full border-2 rounded-md py-1 pl-1.5" placeholder="Kritik atau Saran"></textarea>
+                </div>
+    
+                <div class="mt-5 flex flex-col">
+                    <label for="" class="montserrat-medium">Harapan / Solusi (opsional):</label>
+                    <textarea name="solusi" class="border border-[#3e637a] w-full border-2 rounded-md py-1 pl-1.5" placeholder="Harapan atau Solusi"></textarea>
+                </div>
+    
+                <button type="submit" class="mt-6 bg-[#3e637a] px-20 py-2 montserrat-semibold text-white rounded-md">Submit Form</button>
+            </form>
+        </section>
+    </div>
+
+    <footer class="fixed w-full bottom-0 bg-[#3e637a]/50 backdrop-blur-sm py-1.5 text-white montserrat-medium text-xs mt-10 text-center">
+        Dibuat oleh MPK Periode 2025/2026
+    </footer>
+
+
+    <script>
+        const form = document.getElementById('form');
+        const submitBtn = form.querySelector('button[type="submit"]');
+        
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+        
+            const formData = new FormData(form);
+            formData.append("access_key", "c599e136-926b-4ed9-8a18-5b1dfd0ac725");
+        
+            const originalText = submitBtn.textContent;
+        
+            submitBtn.textContent = "Sending...";
+            submitBtn.disabled = true;
+        
+            try {
+                const response = await fetch("https://api.web3forms.com/submit", {
+                    method: "POST",
+                    body: formData
+                });
+        
+                const data = await response.json();
+        
+                if (response.ok) {
+                    alert("Success! Your message has been sent.");
+                    form.reset();
+                } else {
+                    alert("Error: " + data.message);
+                }
+        
+            } catch (error) {
+                alert("Something went wrong. Please try again.");
+            } finally {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+    </script>
+</body>
+</html>
